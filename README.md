@@ -8,6 +8,10 @@ In self-hosted n8n: **Settings → Community nodes → Install**, enter `n8n-nod
 
 Create an API key at [mardocs.co/dashboard#keys](https://mardocs.co/dashboard#keys). Store it in a **mardocs API** credential. No card is required for Free (50 successful PDFs/month).
 
+### Install from source before the npm release
+
+Clone this repository, then run `npm ci`, `npm run build` and `npm pack`. Install the resulting `.tgz` in your self-hosted n8n community-node directory (usually `~/.n8n/nodes`), then restart n8n. The source checkout alone is not the compiled package.
+
 ## Generate PDF
 
 1. Add **mardocs → Generate PDF** after the node producing your content.
