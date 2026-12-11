@@ -1,0 +1,33 @@
+import type {INodeProperties} from 'n8n-workflow';
+import {themeOptions,fontOptions} from './presets';
+export const properties:INodeProperties[]=[
+ {displayName:'Operation',name:'operation',type:'options',noDataExpression:true,options:[{name:'Generate PDF',value:'generate',action:'Generate a PDF',description:'Generate a PDF from Markdown or HTML'}],default:'generate'},
+ {displayName:'Input Format',name:'inputFormat',type:'options',options:[{name:'Markdown',value:'markdown'},{name:'HTML',value:'html'}],default:'markdown'},
+ {displayName:'Content',name:'content',type:'string',typeOptions:{rows:10},required:true,default:'',description:'Markdown supports Mermaid and chart code fences, math and callouts. HTML is sanitized.'},
+ {displayName:'Theme',name:'theme',type:'options',options:themeOptions,default:'executive'},
+ {displayName:'Output',name:'output',type:'options',options:[{name:'Download URL',value:'url',description:'Return a temporary download link, expiry and page count'},{name:'PDF File',value:'binary',description:'Return a binary PDF attachment'}],default:'url'},
+ {displayName:'Options',name:'options',type:'collection',placeholder:'Add Option',default:{},options:[
+  {displayName:'Font',name:'font',type:'options',options:fontOptions,default:'auto'},
+  {displayName:'Title',name:'title',type:'string',default:''},
+  {displayName:'Filename',name:'filename',type:'string',default:'document.pdf'},
+  {displayName:'Language',name:'language',type:'string',default:'en'},
+  {displayName:'Page Size',name:'pageSize',type:'options',options:[{name:'A4',value:'A4'},{name:'Letter',value:'Letter'}],default:'A4'},
+  {displayName:'Landscape',name:'landscape',type:'boolean',default:false},
+  {displayName:'Cover Page',name:'cover',type:'boolean',default:false,description:'Whether to add a cover page using the document title'},
+  {displayName:'Cover Title',name:'coverTitle',type:'string',default:'',description:'Used when Cover Page is enabled'},
+  {displayName:'Cover Subtitle',name:'coverSubtitle',type:'string',default:''},
+  {displayName:'Cover Author',name:'coverAuthor',type:'string',default:''},
+  {displayName:'Cover Eyebrow',name:'coverEyebrow',type:'string',default:''},
+  {displayName:'Cover Date',name:'coverDate',type:'string',default:''},
+  {displayName:'Table of Contents',name:'toc',type:'boolean',default:false},
+  {displayName:'Contents Title',name:'tocTitle',type:'string',default:'Contents'},
+  {displayName:'Contents Depth',name:'tocDepth',type:'options',options:[{name:'H1',value:1},{name:'H1–H2',value:2},{name:'H1–H3',value:3}],default:2},
+  {displayName:'Brand Name',name:'brandName',type:'string',default:''},
+  {displayName:'Logo URL',name:'logoUrl',type:'string',default:'',description:'HTTPS URL of a PNG, JPEG or WebP logo'},
+  {displayName:'Primary Color',name:'primaryColor',type:'color',default:'#24483e'},
+  {displayName:'Footer',name:'footerText',type:'string',default:''},
+  {displayName:'Page Numbers',name:'pageNumbers',type:'boolean',default:true},
+  {displayName:'Layout Metadata',name:'layout',type:'boolean',default:false,description:'Whether to return section page numbers and layout warnings. Requires Download URL output.'},
+  {displayName:'Binary Property',name:'binaryProperty',type:'string',default:'data',description:'Output property for PDF File mode'},
+ ]},
+];

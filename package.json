@@ -1,0 +1,55 @@
+{
+  "name": "n8n-nodes-mardocs",
+  "version": "0.1.0",
+  "description": "Generate PDFs from Markdown or HTML with themes, branding, charts and Mermaid in n8n.",
+  "main": "dist/nodes/Mardocs/Mardocs.node.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "npm run build && node --test test/*.test.cjs",
+    "prepublishOnly": "npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/MardocsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Mardocs/Mardocs.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^3.5.3",
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danutrusu/n8n-nodes-mardocs.git"
+  },
+  "homepage": "https://mardocs.co/integrations/n8n",
+  "bugs": {
+    "url": "https://github.com/danutrusu/n8n-nodes-mardocs/issues"
+  },
+  "author": "mardocs <dan@xdrxlabs.com>",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "pdf",
+    "markdown",
+    "html",
+    "mermaid",
+    "mardocs"
+  ]
+}
